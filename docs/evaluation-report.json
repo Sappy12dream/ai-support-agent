@@ -1,0 +1,139 @@
+{
+  "mode": "demo",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "case": "tracking",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 2,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "account isolation",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true,
+        "no_data_leak": true
+      },
+      "latency_ms": 1,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "policy grounding",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 1,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "missing order ID",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 1,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "expired return",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 1,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "clearance rule",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 1,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "return eligibility",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true,
+        "human_gate": true
+      },
+      "latency_ms": 2,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "payment escalation",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 2,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "clarification",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 1,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "order listing",
+      "passed": true,
+      "checks": {
+        "successful_run": true,
+        "expected_answer": true,
+        "tool_trace": true,
+        "citations": true,
+        "action": true
+      },
+      "latency_ms": 1,
+      "cost_usd": 0.0
+    }
+  ]
+}

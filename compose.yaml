@@ -1,0 +1,42 @@
+name: evercart-support
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: evercart
+      POSTGRES_USER: evercart
+      POSTGRES_PASSWORD: evercart-local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evercart -d evercart"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - evercart-data:/var/lib/postgresql/data
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://evercart:evercart-local@database:5432/evercart
+      AI_MODE: ${AI_MODE:-demo}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      INPUT_PRICE_PER_MILLION: ${INPUT_PRICE_PER_MILLION:-0.40}
+      OUTPUT_PRICE_PER_MILLION: ${OUTPUT_PRICE_PER_MILLION:-1.60}
+      EMBEDDING_PRICE_PER_MILLION: ${EMBEDDING_PRICE_PER_MILLION:-0.02}
+      USE_MCP: "true"
+      INTERNAL_API_URL: http://127.0.0.1:8000
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:8000"
+  web:
+    build: ./web
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3001:3000"
+volumes:
+  evercart-data:
