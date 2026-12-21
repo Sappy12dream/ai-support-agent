@@ -1,0 +1,47 @@
+projects:
+  - name: evercart-support
+    environments:
+      - name: production
+        services:
+          - type: web
+            name: evercart-sappy12dream-api
+            runtime: docker
+            plan: free
+            region: singapore
+            dockerfilePath: ./Dockerfile
+            dockerContext: .
+            healthCheckPath: /health
+            envVars:
+              - key: DATABASE_URL
+                fromDatabase:
+                  name: evercart-sappy12dream-db
+                  property: connectionString
+              - key: AI_MODE
+                value: demo
+              - key: USE_MCP
+                value: "true"
+              - key: INTERNAL_API_URL
+                value: http://127.0.0.1:8000
+              - key: PORT
+                value: "8000"
+          - type: web
+            name: evercart-sappy12dream
+            runtime: docker
+            plan: free
+            region: singapore
+            dockerfilePath: ./web/Dockerfile
+            dockerContext: ./web
+            healthCheckPath: /
+            envVars:
+              - key: API_URL
+                fromService:
+                  name: evercart-sappy12dream-api
+                  type: web
+                  envVarKey: RENDER_EXTERNAL_URL
+        databases:
+          - name: evercart-sappy12dream-db
+            plan: free
+            region: singapore
+            postgresMajorVersion: "17"
+            databaseName: evercart
+            ipAllowList: []

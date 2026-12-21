@@ -1,6 +1,8 @@
 import os
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./evercart.db")
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 EMBEDDING_MODEL = "text-embedding-3-small"
 AI_MODE = os.getenv("AI_MODE", "demo")
